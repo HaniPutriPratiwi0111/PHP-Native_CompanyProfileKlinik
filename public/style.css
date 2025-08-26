@@ -1,0 +1,1896 @@
+@import url('https://fonts.googleapis.com/css/css2?family=Poppins:wght@200;300;400;500;600;700&display=swap');
+*{
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-padding-top: 4rem;
+  scroll-behavior: smooth;
+  /* list-style: none;   */
+  text-decoration: none;    
+}
+
+/* Variables */
+:root {
+    --main-color:#87CEEB;
+    --dark-color: #4682B4;
+    --second-color: #D3D3D3;
+    --text-color: white;
+    --bg-color: black;
+
+    /* Box Shadow */
+    --box-shadow: 2px 2px 10px 4px rgb(14 55 54 / 15%);
+}
+section {
+    padding: 50px 100px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /* Shadow untuk section */
+}
+
+body {
+    color: rgb(243, 243, 243);
+}
+
+/* Top Bar */
+.top-bar {
+    background-color: #3fbbc0;
+    color: #fff;
+    font-weight: bold;
+    padding: 10px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    padding-left: 20px;
+    padding-right: 20px;
+}
+
+.top-bar-left {
+    font-size: 16px;
+    margin-left: 73px;
+}
+
+.top-bar-right {
+    display: flex;
+    gap: 10px; /* Jarak antar ikon */
+    margin-right: 73px;
+}
+
+.top-bar-right i {
+    font-size: 19px; /* Ganti angka ini sesuai kebutuhan */
+    color: white; /* Warna ikon */
+    margin-right: 5px; /* Jarak ikon dengan teks/link */
+}
+
+.top-bar.hidden {
+    display: none; /* Sembunyikan top bar saat di-scroll */
+}
+
+header {
+    position: fixed;
+    top: 38px; /* Mulai di bawah top bar */
+    z-index: 999;
+    transition: top 0.3s ease;
+    background-color: #fff;
+    /* padding: 15px 0; */
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    right: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 100px;
+    height: 92px; 
+}
+
+header.scrolled {
+    top: 0; /* Navbar naik ke atas saat di-scroll */
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2); /* Tambahkan bayangan */
+}
+
+.navbar {
+    display: flex;
+    list-style: none; 
+    text-align: center; 
+}
+
+.navbar a {
+    padding: 10px 20px;
+    margin: 0 5px;
+    text-decoration: none;
+    border-radius: 5px;
+    color: var(--bg-color);
+    font-size: 1rem;
+    font-weight: 500;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    text-align: center;
+}
+
+/* Target menu Login */
+.login a {
+    display: inline-block; /* Pastikan link tampil sebagai blok inline */
+    border-radius: 20px; /* Border melengkung */
+    border: 1px solid #3fbbc0; /* Border dengan ketebalan 2px */
+    color: #3fbbc0; /* Warna teks biru */
+    background-color: white; /* Latar belakang putih */
+    padding: 10px 20px; /* Tambahkan ruang di dalam tombol */
+    font-size: 15px; /* Ukuran teks proporsional */
+    font-weight: 500; /* Sedikit tebalkan teks */
+    text-align: center; /* Pusatkan teks */
+    text-decoration: none; /* Hapus garis bawah */
+    transition: all 0.3s ease; /* Tambahkan efek transisi */
+}
+
+/* Hover efek untuk Login */
+.login a:hover {
+    background-color: #3fbbc0; /* Latar belakang biru saat hover */
+    color: white; /* Teks berubah menjadi putih */
+    border-color: #3fbbc0; /* Border berubah warna */
+}
+
+.navbar a:hover {
+    border-radius: 0.3rem;
+    color: #3fbbc0;
+    transition: 0.3s ease; 
+}
+
+.navbar a.active {
+    color: #3fbbc0; 
+    /* border-radius: 5px;  */
+    font-weight: bold;
+}
+
+.logo-container {
+    display: inline-block;
+    align-items: center; /* Memastikan logo tetap sejajar dengan menu */
+    margin-left: -20px;
+    /* background: linear-gradient(135deg, #ffffff, #d3d3d3); 
+    display: flex;
+    align-items: center; 
+    justify-content: center;
+    padding: 5px; 
+    border-radius: 15px; 
+    box-shadow: 0 6px 10px rgba(0, 0, 0, 0.3);  */
+}
+
+.logo {
+    max-width: 80px; 
+}
+
+.header-icon {
+    font-size: 10px;
+    cursor: pointer;
+    z-index: 10000;
+    display: flex;
+    column-gap: 0.8rem;
+}
+
+.header-icon .bx {
+    color: #3fbbc0;
+}
+.header-icon .bx:hover {
+    color: #3fbbc0;
+}
+
+#menu-icon {
+    color: #3fbbc0;
+    font-size: 24px;
+    z-index: 100001;
+    cursor: pointer;
+    display: none;
+    background-color: #3fbbc0;
+}
+
+/* Responsif */
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        display: none;
+    }
+
+    .navbar.active {
+        display: flex;
+    }
+
+    .header-icon #menu-icon {
+        font-size: 24px;
+        cursor: pointer;
+        display: block;
+    }
+}
+
+@media (min-width: 769px) {
+    .header-icon #menu-icon {
+        display: none;
+    }
+}
+
+/* Section Home */
+.home {
+    width: 100%;
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr;
+    align-items: center;
+    background: linear-gradient(to bottom, var(--main-color), var(--second-color));
+    position: relative;
+    overflow: hidden;
+    padding: 0; /* Tidak perlu padding ekstra di bagian ini */
+    box-sizing: border-box;
+}
+
+/* Slideshow Container */
+.slideshow-container {
+    position: relative;
+    width: 100%;
+    height: calc(100vh - 75px); /* Sesuaikan tinggi slide agar berada di bawah header */
+    margin-top: 80px; /* Jarak dari header, sesuai tinggi header */
+    overflow: hidden;
+}
+
+/* Slide */
+.slide {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: none; /* Hanya tampilkan slide aktif */
+    animation: fade 1.9s; /* Efek animasi transisi */
+}
+
+/* Efek Transisi Slide */
+@keyframes fade {
+    from {
+        opacity: 0.9;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* Slide */
+.slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Gambar memenuhi area tanpa terpotong */
+    object-position: center; /* Pusatkan posisi gambar */
+    display: block;
+}
+
+/* Navigasi Tombol */
+.prev, .next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: rgba(0, 0, 0, 0.5);
+    color: white;
+    font-size: 20px;
+    padding: 10px;
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 10; /* Pastikan berada di atas elemen lainnya */
+    pointer-events: auto;
+}
+
+.prev {
+    left: 20px; /* Tambahkan jarak dari tepi kiri */
+}
+
+.next {
+    right: 20px; /* Tambahkan jarak dari tepi kanan */
+}
+
+.prev:hover, .next:hover {
+    background-color: rgba(0, 0, 0, 0.8);
+}
+
+/* Tampilkan slide pertama secara default */
+.slideshow-container .slide:first-child {
+    display: block;
+}
+
+/* Home Text */
+.home-text {
+    position: absolute;
+    z-index: 1; /* Tetap di atas slide */
+    color: black;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.9); /* Putih dengan transparansi */
+    padding: 20px; /* Tambahkan padding untuk memberi ruang teks */
+    border-radius: 8px; /* Perhalus sudut latar teks */
+    width: 80%; /* Lebarkan latar teks */
+    max-width: 980px; /* Batasi lebar maksimum */
+    box-sizing: border-box;
+    top: 80%; /* Posisikan sedikit lebih bawah dari tengah */
+    left: 50%; /* Posisikan di tengah secara horizontal */
+    transform: translate(-50%, -50%); /* Pusatkan secara sempurna */
+}
+
+/* Tombol */
+.btn {
+    position: relative; /* Tetap pada tata letak normal */
+    padding: 10px 40px; /* Ukuran tombol lebih besar */
+    border-radius: 0.5rem; /* Perhalus sudut tombol */
+    background: #3fbbc0;
+    color: white;
+    font-weight: bold; /* Tebalkan font tombol */
+    box-shadow: 0 10px 15px rgba(0, 0, 0, 0.2); /* Tambahkan efek bayangan */
+    transition: all 0.3s ease;
+    display: inline-block;
+    margin-top: 30px; /* Jarak tombol dari teks */
+    text-decoration: none; /* Hilangkan garis bawah */
+}
+
+.btn:hover {
+    background: gainsboro;
+    color: #3fbbc0; /* Warna teks saat hover */
+    transform: scale(1); /* Efek zoom saat hover */
+}
+
+@media (max-width: 1058px) {
+    header {
+        padding: 16px 60px;
+    }
+    section {
+        padding: 50px 60px;
+    }
+    .home-text h1 {
+        font-size: 2.4rem;
+    }
+}
+
+
+@media (max-width: 991px) {
+    header {
+        padding: 16px 4%;
+    }
+    section {
+        padding: 50px 4%;
+    }
+    .home-text h1 {
+        font-size: 2rem;
+    }
+}
+
+@media (max-width: 768px) {
+    #menu-icon {
+        display: block;
+        cursor: pointer;
+        font-size: 24px;
+        color: var(--text-color);
+    }
+
+    header {
+        padding: 12px 4%;
+    }
+
+    .navbar {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        background: var(--second-color);
+        row-gap: 1.4rem;
+        padding: 20px 0;
+        text-align: center;
+        transform: translateY(-100%);
+        transition: transform 0.5s ease-in-out;
+        z-index: 999;
+    }
+
+    .navbar.active {
+        transform: translateY(0);
+    }
+
+    .navbar a {
+        color: var(--main-color);
+        font-size: 1rem;
+        text-decoration: none;
+    }
+
+    .navbar a:hover {
+        color: var(--bg-color);
+    }
+
+    .logo img {
+        width: 45px;
+    }
+}
+
+@media (max-width: 360px) {
+    header {
+        padding: 10px 4%;
+    }
+
+    .logo img {
+        width: 40px;
+    }
+
+    .home-text {
+        padding-top: 15px;
+    }
+
+    .home-text h1 {
+        font-size: 1.4rem;
+    }
+
+    .home-text p {
+        font-size: 0.8rem;
+        font-weight: 300;
+    }
+}
+
+/* Section Tentang Kami */
+.tentang-kami {
+    padding: 40px;
+    background-color: var(--text-color);
+    text-align: center;
+}
+
+.tentang-kami .heading h2 {
+    font-size: 2.5rem; 
+    font-weight: bold; 
+    color: var(--dark-color); 
+    text-align: center; 
+    margin-bottom: 15px; 
+    line-height: 1.3; 
+}
+
+.tentang-kami .subtitle {
+    font-size: 1.2rem; 
+    font-weight: 400; 
+    color: #4d4d4d; 
+    text-align: center; 
+    margin-bottom: 20px; 
+    line-height: 1.6; 
+    padding: 0 20px; 
+}
+
+/* Kontainer */
+.about-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 100px;
+    padding: 20px;
+    margin-top: 30px;
+    flex-wrap: wrap; /* Agar responsif saat ruang sempit */
+}
+
+/* Kolom Deskripsi */
+.about-text {
+    flex: 1;
+    max-width: 600px; 
+    line-height: 1.8;
+    color: var(--bg-color);
+    margin-right: 20px;
+}
+
+.about-text p {
+    font-size: 1rem;
+    color: var(--bg-color);
+    line-height: 1.8;
+    margin-bottom: 20px;
+    text-align: justify;
+}
+
+/* Tombol */
+.btn-btn {
+    display: inline-block;
+    padding: 10px 20px;
+    background: linear-gradient(to bottom, var(--dark-color), var(--main-color));
+    color: #fff; 
+    border: none;
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: 1rem;
+    cursor: pointer;
+    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+}
+
+.btn-btn2 {
+    display: inline-block;
+    padding: 10px 20px;
+    background: rgba(0, 255, 0, 0.2); 
+    color: #008000; 
+    font-weight: bold; 
+    border: none;
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: 1rem;
+    cursor: pointer;
+    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+}
+
+
+
+.btn-btn:hover {
+    background: linear-gradient(to bottom, var(--main-color), var(--dark-color));
+    box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.4);
+}
+
+/* Kolom Foto Direktur */
+.about-img {
+    flex: 1;
+    max-width: 300px;
+    text-align: center;
+    position: relative;
+    display: inline-block;
+    cursor: pointer;
+}
+
+.about-img img {
+    width: 70%;
+    height: auto;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    margin-bottom: 10px;
+}
+
+/* Pesan Hover */
+.hover-message {
+    margin-top: 15px;
+    font-size: 20px;
+    display: none;
+    position: absolute;
+    bottom: -50px; /* Atur posisi pesan */
+    left: 100%;
+    transform: translateX(-50%);
+    background-color: rgba(0, 0, 0, 0.8);
+    color: #fff;
+    padding: 10px;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    text-align: center;
+    max-width: 300px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+    z-index: 10;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease-in-out;
+}
+
+.about-img:hover .hover-message {
+    display: block;
+    opacity: 1;
+}
+
+/* Detail Direktur */
+.director-details {
+    margin-top: 10px;
+    font-size: 0.9rem;
+    color: var(--text-color);
+    text-align: center;
+    background-color: #f9f9f9;
+    padding: 10px;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.director-name {
+    font-size: 1rem;
+    font-weight: bold;
+    color: var(--bg-color);
+    margin-bottom: 5px;
+}
+
+.director-title {
+    font-size: 0.7rem;
+    color: #555;
+    line-height: 1.4;
+}
+
+
+/* Responsif */
+@media (max-width: 768px) {
+    .about-container {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .about-img {
+        order: -1;
+    }
+
+    .about-text {
+        text-align: center;
+    }
+
+    .about-img img {
+        max-width: 80%;
+    }
+}
+
+.heading {
+    text-align: center;
+}
+.heading h2 {
+    font-size: 1.8rem;
+    text-transform: uppercase;
+    margin-top: 3.5rem;
+    color: var(--main-color);
+}
+
+/* Detail About */
+.detail-about {
+    display: block;
+    width: 100%;
+    overflow: hidden; 
+}
+
+.detail-about .content p{
+    margin: 20px 0;
+    text-align: justify;
+}
+
+.detail-about ol {
+    list-style-type: decimal; 
+    margin: 0;               
+    padding: 0 40px;
+    box-sizing: border-box;   
+}
+
+/* Atur elemen <li> */
+.detail-about ol li {
+    margin-bottom: 10px;      
+    padding-left: 10px; 
+    box-sizing: border-box;    
+}
+
+
+.detail-about img {
+    display: block; 
+    margin: 20px auto; 
+    width: 100%; 
+    max-width: 1000px;
+    height: auto; 
+    border-radius: 10px; 
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); 
+}
+
+.photo-description {
+    font-size: 0.9rem; 
+    color: #888; 
+    text-align: center;
+    margin-top: 5px; 
+    margin-bottom: 30px; 
+}
+
+/* Jarak tambahan untuk judul */
+h1 {
+    margin-top: 30px;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+/* Styling paragraf */
+.detail-edukasi p {
+    margin-bottom: 20px; 
+    line-height: 1.8; 
+    text-align: justify;
+}
+
+.detail-edukasi {
+    display: block;
+    width: 100%;
+    overflow: hidden; 
+}
+
+.detail-edukasi ol {
+    list-style-type: decimal; 
+    padding-left: 20px;       
+    margin: 0;                
+    box-sizing: border-box;   
+}
+
+/* Atur elemen <li> */
+.detail-edukasi ol li {
+    margin-bottom: 10px;       
+    padding-left: 10px;        
+    line-height: 1.6;         
+    box-sizing: border-box;    
+}
+
+.detail-edukasi img {
+    display: block; 
+    margin: 20px auto; 
+    width: 100%; 
+    max-width: 1000px;
+    height: auto; 
+    border-radius: 10px; 
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); 
+}
+
+.detail-edukasi h1 {
+    text-align: left; 
+    font-size: 1.8rem; 
+    font-weight: 600; 
+    color: #34495E; 
+    margin-bottom: 15px; 
+    line-height: 1.4; 
+    letter-spacing: 0.5px; 
+}
+
+ /* Tim Medis */
+.timmedis {
+    padding: 40px 20px;
+    background-color: #f9f9f9;
+    text-align: center;
+}
+
+.timmedis .heading h2 {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: var(--dark-color);
+    text-align: center;
+    margin-bottom: 15px;
+    line-height: 1.3;
+}
+
+#timmedis p.subtitle {
+    font-size: 1.2rem;
+    font-weight: 400;
+    color: #4d4d4d;
+    text-align: center;
+    margin-bottom: 20px;
+    line-height: 1.6;
+    padding: 0 20px;
+}
+
+/* Container */
+.timmedis-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); 
+    gap: 40px; 
+    padding: 20px;
+    justify-content: center;
+    max-width: 1100px; 
+    margin: 0 auto; 
+}
+
+/* Kartu */
+.card {
+    display: flex;
+    flex-direction: row; 
+    align-items: center;
+    padding: 30px; 
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background-color: #fff;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    overflow: hidden;
+    max-width: 550px; 
+    margin: 0 auto; 
+}
+
+.card:hover {
+    transform: translateY(-5px); 
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+/* Gambar di Kartu */
+.card-image img {
+    width: 120px; 
+    height: 150px;
+    border-radius: 8px;
+    object-fit: cover;
+    margin-right: 20px; 
+}
+
+/* Konten Kartu */
+.card-content {
+    text-align: left;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.card-content h3 {
+    font-size: 1.2em; 
+    color: #333;
+    margin: 0;
+    font-weight: bold;
+}
+
+.card-content .lulusan {
+    font-size: 1em; 
+    color: #777;
+    margin: 5px 0;
+}
+
+.card-content .speciality {
+    font-size: 1.1em; 
+    color: #007bff;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.card .description {
+    font-size: 0.9em; 
+    color: #555;
+    line-height: 1.5;
+    margin-top: 10px;
+    padding: 10px;
+    background: #f8f9fa;
+    border: 1px solid #e0e0e0;
+    border-radius: 6px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+
+/* Tombol Lihat Selengkapnya */
+.lihat-selengkapnya {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.btn-lengkap {
+    display: inline-block;
+    color: #fff;
+    padding: 10px 20px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-size: 1.1em;
+    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
+    transition: background-color 0.3s ease, transform 0.3s ease;
+    background: linear-gradient(to bottom, var(--dark-color), var(--main-color));
+}
+
+.btn-lengkap:hover {
+    background-color: #0056b3;
+    transform: scale(1.05);
+    box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.4);
+    background: linear-gradient(to bottom, var(--main-color), var(--dark-color));
+}
+
+/* Modal Jadwal Dokter */
+#scheduleModal {
+    display: none;
+    position: fixed;
+    z-index: 10;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    overflow: auto;
+}
+
+#scheduleModal .modal-konten {
+    position: relative;
+    background-color: #fff;
+    margin: 10% auto;
+    padding: 20px;
+    border-radius: 10px;
+    width: 90%;
+    max-width: 600px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+#scheduleModal .modal-konten h2 {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: var(--bg-color);
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+#scheduleModal .close-btn {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 1.9rem;
+    color: black;
+    cursor: pointer;
+    transition: color 0.3s ease;
+    z-index: 1000; /* Tambahkan z-index agar tombol close muncul di depan modal */
+}
+
+#scheduleModal .close-btn:hover {
+    color: red;
+}
+
+#scheduleModal table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    color: black;
+    font-size: 1.1rem;
+}
+
+#scheduleModal table th, #scheduleModal table td {
+    border: 1px solid #ddd;
+    padding: 10px;
+    text-align: center;
+    font-size: 1rem;
+}
+
+#scheduleModal table th {
+    background-color: var(--dark-color);
+    color: #fff;
+    font-weight: bold;
+}
+
+#scheduleModal table tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+/* Animasi modal */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.detail-timmedis {
+    padding: 100px 20px 40px; /* Tambahkan padding-top untuk memberikan ruang di bawah header */
+    background-color: #f9f9f9;
+    text-align: center;
+}
+
+.detail-timmedis .heading h2 {
+    font-size: 1.9rem;
+    font-weight: bold;
+    color: var(--dark-color);
+    text-align: center;
+    margin-bottom: 15px;
+    line-height: 1.3;
+}
+
+#detail-timmedis p.subtitle {
+    font-size: 0.1rem; /* Ukuran font lebih kecil */
+    font-weight: 400;
+    color: #4d4d4d;
+    text-align: center;
+    margin-bottom: 20px;
+    line-height: 1.6;
+    padding: 0 150px;
+}
+
+.detail-timmedis .card {
+    display: flex;
+    flex-direction: row; 
+    align-items: center;
+    padding: 30px; 
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background-color: #fff;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    overflow: hidden;
+    max-width: 550px; 
+    margin: 0 auto; 
+}
+
+.detail-timmedis .card:hover {
+    transform: translateY(-5px); 
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+/* Responsif */
+@media (max-width: 768px) {
+    .timmedis-container {
+        display: grid;
+        grid-template-columns: 1fr; 
+        gap: 20px;
+    }
+
+    .card {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .card-image img {
+        margin: 0 auto 10px;
+        max-width: 100%;
+    }
+
+    .card-content {
+        text-align: center;
+    }
+
+    .btn-lengkap {
+        font-size: 1em;
+        padding: 8px 16px;
+    }
+}
+
+/* Fasilitas Layanan */
+.fasilitaslayanan .heading h2 {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: var(--dark-color);
+    text-align: center;
+    margin-bottom: 15px;
+    line-height: 1.3;
+}
+
+#fasilitaslayanan p.subtitle {
+    font-size: 1.2rem;
+    font-weight: 400;
+    color: #4d4d4d;
+    text-align: center;
+    margin-bottom: 20px;
+    line-height: 1.6;
+    padding: 0 20px;
+}
+
+.fasilitaslayanan-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 35px;
+    margin-top: 2rem;
+    color: var(--bg-color);
+}
+
+.fasilitaslayanan-container .box {
+    position: relative;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start; 
+    align-items: center; 
+    border-radius: 0.8rem;
+    box-shadow: var(--box-shadow);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    height: auto; 
+    overflow: hidden;
+    background: #f6feff; 
+    cursor: pointer;
+}
+
+.fasilitaslayanan-container .box:hover {
+    transform: scale(1.02);
+    box-shadow: 4px 4px 12px 6px rgba(0, 0, 0, 0.1);
+}
+
+.fasilitaslayanan-container img {
+    width: 100%;
+    height: 270px;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 0.8rem;
+}
+
+.fasilitaslayanan-container .box h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    margin: 15px 0; 
+    padding: 0; 
+    color: var(--bg-color);
+    text-align: center;
+    font-family: 'Roboto', sans-serif;
+}
+
+.fasilitaslayanan-container .box .content {
+    margin-top: auto;
+    display: flex;
+    justify-content: center;
+}
+
+.image-container {
+    position: relative;
+    width: 100%;           
+    height: 200px;         
+    overflow: hidden;       
+    border-radius: 8px;    
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); 
+}
+
+.image-container img {
+    width: 100%;        
+    height: 100%;        
+    object-fit: cover;     
+    border-radius: 8px;     
+}
+
+.thumbnail {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transform: translateY(100%); 
+    transition: opacity 0.3s ease, transform 0.5s ease; 
+}
+
+.overlay .icon {
+    font-size: 40px;
+    color: #fff;
+    transform: scale(0.8);
+    transition: transform 0.3s ease;
+}
+
+/* Hover Effects */
+.box:hover .thumbnail {
+    transform: scale(1.1);
+}
+
+.box:hover .overlay {
+    opacity: 1;
+    transform: translateY(0); 
+}
+
+.box:hover .overlay .icon {
+    transform: scale(1);
+}
+
+.title-container {
+    margin-top: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.title-container h3 {
+    font-size: 18px;
+    font-weight: bold;
+    color: #333;
+    margin: 0;
+}
+
+.icon-near-title {
+    font-size: 20px;
+    color: #007bff; 
+}
+
+/* Modal Overlay */
+.modal-overlay {
+    display: none; 
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7); 
+    z-index: 9999;
+    justify-content: center;
+    align-items: center; 
+    padding-top: 100px; 
+    overflow: auto; 
+    transition: opacity 0.3s ease-in-out; 
+}
+
+/* muncul pas display menjadi 'flex' */
+.modal-overlay.show {
+    display: flex;
+    opacity: 1;
+}
+
+/* Kontainer Modal */
+.modal-container {
+    background: #fff;
+    width: 100%;
+    max-width: 600px;
+    max-height: 80vh; 
+    padding: 20px;
+    position: fixed;
+    border-radius: 12px; 
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2); 
+    overflow: auto; 
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+/* Tombol Close */
+.close-btn {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    font-size: 2rem;
+    cursor: pointer;
+    color: #333;
+    transition: color 0.3s ease;
+}
+
+.close-btn:hover {
+    color: #e74c3c; 
+}
+
+/* Konten Modal */
+.modal-content {
+    padding: 20px;
+    overflow-y: auto; 
+    max-height: 60vh; 
+}
+
+/* Gambar dalam Modal */
+.modal-image {
+    width: 100%;
+    height: 350px; 
+    object-fit: contain;
+    border-radius: 8px; 
+    margin-bottom: 20px; 
+}
+
+/* Title facility */
+.modal-title {
+    font-size: 1.75rem;
+    margin-bottom: 15px;
+    color: #000; /* Pastikan warna teks benar-benar hitam */
+    font-weight: bold;
+    text-transform: capitalize;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1); /* Menambahkan bayangan untuk meningkatkan kontras */
+}
+
+/* Deskripsi facility */
+.modal-description {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #333;  /* Pastikan warna teks cukup gelap untuk kontras */
+    text-align: justify;
+    letter-spacing: 0.5px; /* Memberikan jarak sedikit antar huruf untuk meningkatkan keterbacaan */
+}
+
+/* Animasi */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Hover pada box */
+.box {
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.box:hover {
+    transform: scale(1.03);
+}
+
+/* Responsive Grid */
+@media (max-width: 1024px) { 
+    .fasilitaslayanan-container {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 25px; 
+    }
+}
+
+@media (max-width: 768px) { 
+    .fasilitaslayanan-container {
+        grid-template-columns: 1fr;
+        gap: 20px; 
+    }
+}
+
+/* Heading Event */
+.event .heading h2 {
+    font-size: 2.5rem; 
+    font-weight: bold; 
+    color: var(--dark-color); 
+    text-align: center; 
+    margin-bottom: 15px; 
+    line-height: 1.3; 
+}
+
+#event p.subtitle {
+    font-size: 1.2rem;
+    font-weight: 400;
+    color: #4d4d4d; 
+    text-align: center; 
+    margin-bottom: 20px;
+    line-height: 1.6; 
+    padding: 0 20px; 
+}
+
+/* Tombol Lihat Selengkapnya */
+.event {
+    position: relative; /* Membuat posisi relatif pada elemen pembungkus */
+}
+
+.lihat-galeri {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.btn-galeri {
+    display: inline-block;
+    background-color: #007bff;
+    color: #fff;
+    padding: 10px 20px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-size: 1.1em;
+    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
+    transition: background-color 0.3s ease, transform 0.3s ease;
+    background: linear-gradient(to bottom, var(--dark-color), var(--main-color));
+
+    /* Memastikan tombol ditampilkan setelah subtitle */
+    margin-top: 10px; /* Memberikan jarak antara subtitle dan tombol */
+    display: block; /* Membuat tombol menjadi blok untuk memaksa di bawah subtitle */
+    margin-left: 967PX; /* Mengatur tombol ke kanan */
+    margin-right: auto; /* Mengatur tombol ke kanan */
+}
+
+.btn-galeri:hover {
+    background-color: #0056b3;
+    transform: scale(1.05);
+    box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.4);
+    background: linear-gradient(to bottom, var(--main-color), var(--dark-color));
+}
+
+
+/* Styling untuk tombol */
+.btn-back {
+    display: inline-block;
+    padding: 10px 20px;
+    margin-top: 20px;
+    background: linear-gradient(to bottom, var(--dark-color), var(--main-color));
+    color: white;
+    text-align: center;
+    text-decoration: none;
+    border-radius: 5px;
+    font-size: 16px;
+    transition: background-color 0.3s ease;
+}
+
+.btn-back:hover {
+    background: linear-gradient(to bottom, var(--main-color), var(--dark-color));
+}
+
+/* CSS untuk Galeri Event */
+.gallery-event {
+    padding: 100px 40px 40px; /* Tambahkan padding atas untuk jarak dari header */
+    background-color: #f4f4f9; /* Warna latar belakang ringan untuk galeri */
+    text-align: center;
+}
+
+.gallery-event h2 {
+    font-size: 2rem;
+    font-weight: bold;
+    margin-bottom: 15px;
+    color: #007bff; /* Warna biru untuk judul */
+}
+
+.subtitle {
+    font-size: 1.2rem;
+    color: #333; /* Warna teks abu-abu gelap */
+    text-align: center;
+    margin: 10px 0; /* Memberikan jarak atas dan bawah */
+    font-weight: normal;
+    margin-bottom: 60px;
+}
+
+.no-gallery-message {
+    font-size: 1rem;
+    color: #fff; /* Warna teks putih */
+    background-color: #f44336; /* Latar belakang merah */
+    padding: 10px 20px; /* Memberikan ruang agar teks tidak menempel */
+    border-radius: 5px; /* Sudut lebih melengkung */
+    width: auto; /* Menyesuaikan lebar dengan isi pesan */
+    max-width: 60%; /* Menyaring agar tidak terlalu lebar */
+    text-align: center; /* Teks berada di tengah */
+    margin: 10px auto; /* Memberikan jarak vertikal dan horisontal */
+}
+
+.gallery-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); /* Grid otomatis berdasarkan lebar */
+    gap: 20px;
+    justify-items: center;
+}
+
+.gallery-item {
+    background-color: #fff; /* Warna latar belakang putih untuk tiap item */
+    border: 2px solid #ddd; /* Garis border halus */
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Efek bayangan halus */
+    width: 100%;
+    text-align: center;
+    padding: 10px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.gallery-item:hover {
+    transform: scale(1.05); /* Efek zoom saat hover */
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2); /* Efek bayangan lebih besar saat hover */
+}
+
+.gallery-item img {
+    width: 100%;
+    height: auto;
+    border-radius: 5px;
+    object-fit: cover; /* Agar gambar sesuai ukuran tanpa merusak rasio */
+}
+
+.gallery-item p {
+    font-size: 1rem;
+    font-weight: bold;
+    color: #333;
+    margin-top: 10px;
+}
+
+/* Container untuk semua event */
+.event-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 30px; 
+    padding: 20px;
+    justify-content: center;
+    align-items: stretch; 
+    margin: 20px auto; 
+    max-width: 1200px;
+}
+
+/* Setiap kartu event */
+.event-card {
+    position: relative;
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden; 
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.event-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Gambar pada kartu */
+.event-card img {
+    display: block;
+    width: 100%; /* Gambar tetap memenuhi lebar container */
+    height: auto; /* Memastikan proporsi gambar tetap */
+    margin-top: 50px; /* Memberikan jarak atas pada gambar */
+    object-fit: cover; /* Menyesuaikan gambar dengan container tanpa terdistorsi */
+}
+
+/* Informasi Event */
+.event-info {
+    padding: 15px;
+    text-align: left;
+}
+
+.event-info h3 {
+    margin: 0 0 10px;
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: #333;
+}
+
+.event-info p {
+    margin: 5px 0;
+    font-size: 1rem;
+    color: #555;
+}
+
+/* Status Event */
+.event-status {
+    position: absolute; /* Agar bisa ditempatkan di atas elemen lain */
+    top: 10px; /* Jarak dari bagian atas card */
+    left: 32px; /* Jarak dari bagian kiri card */
+    z-index: 2; /* Pastikan elemen status muncul di atas elemen lainnya */
+    display: inline-block;
+    text-align: center;
+    font-weight: bold;
+    padding: 10px 20px;
+    color: #fff;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+/* Pesan jika tidak ada event */
+.no-event-message {
+    background-color: #f8d7da; 
+    color: #721c24; 
+    border: 1px solid #f5c6cb; 
+    padding: 15px;
+    text-align: center;
+    font-size: 1.2rem;
+    border-radius: 5px;
+    margin-top: 50px;
+    font-family: Arial, sans-serif;
+}
+
+/* Responsif: Ukuran layar sedang */
+@media (max-width: 992px) {
+    .event-card {
+        grid-column: span 1;
+    }
+}
+
+/* Responsif: Ukuran layar kecil */
+@media (max-width: 768px) {
+    .event-card {
+        grid-column: span 1;
+    }
+}
+
+
+/**** EDUKASI SECTION ****/
+.edukasi .heading h2 {
+    font-size: 2.5rem; 
+    font-weight: bold; 
+    color: var(--dark-color); 
+    text-align: center; 
+    margin-bottom: 15px; 
+    line-height: 1.3; 
+}
+
+.edukasi .heading p.subtitle {
+    font-size: 1.2rem;
+    font-weight: 400;
+    color: #4d4d4d; 
+    text-align: center; 
+    margin-bottom: 20px;
+    line-height: 1.6; 
+    padding: 0 20px; 
+}
+
+.description-edukasi {
+    display: -webkit-box;         
+    -webkit-box-orient: vertical;
+    overflow: hidden;             
+    text-overflow: ellipsis;      
+    -webkit-line-clamp: 3;       
+    height: calc(1.2em * 3);      
+    line-height: 1.2em;          
+    max-height: calc(1.2em * 3); 
+}
+
+/* CAROUSEL CONTAINER  */
+.carousel-container {
+    position: relative;
+    overflow: hidden; /* Menyembunyikan item di luar area */
+    width: 90%;
+    margin: 0 auto;
+}
+
+/* CAROUSEL STYLING  */
+.carousel {
+    display: flex;
+    transition: transform 0.5s ease-in-out; 
+    gap: 20px;
+}
+
+.carousel-item {
+    flex: 0 0 calc((99% - 40px) / 3); 
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    box-shadow: 0 7px 13px rgba(0, 0, 0, 0.13);
+    padding: 20px;
+    text-align: center;
+    transition: box-shadow 0.3s ease, transform 0.3s ease; 
+}
+
+.carousel-item:hover {
+    box-shadow: 0 12px 20px rgba(0, 0, 0, 0.18); 
+    transform: translateY(-5px); 
+}
+
+.carousel-item img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.carousel-item h3 {
+    font-size: 1.2rem;
+    color: #333;
+    margin: 10px 0;
+    font-weight: 600;
+}
+
+.carousel-item p {
+    font-size: 0.9rem;
+    color: #666;
+    margin-bottom: 10px;
+}
+
+.carousel-item .btn-btn {
+    display: inline-block;
+    background-color: var(--main-color);
+    color: #fff;
+    padding: 7px 14px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-size: 0.8rem;
+    transition: all 0.3s ease;
+}
+
+.carousel-item .btn-btn:hover {
+    background-color: var(--dark-color);
+    transform: translateY(-1px) scale(1);
+}
+
+.carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: rgba(0, 0, 0, 0.4);
+    color: #fff;
+    border: none;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    transition: background-color 0.3s;
+}
+
+.carousel-btn.prev {
+    left: 15px;
+}
+
+.carousel-btn.next {
+    right: 15px;
+}
+
+.carousel-btn:hover {
+    background-color: rgba(0, 0, 0, 0.8);
+}
+
+/* Indikator Bulat */
+.carousel-indicators {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 20px; 
+}
+
+.indicator-dot {
+    width: 10px;
+    height: 10px;
+    background-color: #ddd;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.indicator-dot.active {
+    background-color: var(--main-color);
+}
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 1200px) {
+    .carousel-item {
+        flex: 0 0 250px; 
+    }
+}
+
+@media (max-width: 992px) {
+    .carousel-item {
+        flex: 0 0 220px;
+    }
+    .carousel-item img {
+        height: 160px;
+    }
+}
+
+@media (max-width: 768px) {
+    .carousel-container {
+        width: 95%;
+    }
+    .carousel-item {
+        flex: 0 0 80%; 
+    }
+    .carousel-btn {
+        width: 35px;
+        height: 35px;
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .carousel-item {
+        flex: 0 0 100%; 
+        padding: 15px;
+    }
+    .carousel-item img {
+        height: 140px;
+    }
+    .carousel-item h3 {
+        font-size: 1rem;
+    }
+    .carousel-item p {
+        font-size: 0.8rem;
+    }
+    .carousel-btn {
+        width: 30px;
+        height: 30px;
+        font-size: 0.9rem;
+    }
+}
+
+
+.copyright {
+    padding: 20px;
+    text-align: center;
+    background: var(--main-color);
+}
+
+/* Styling untuk section Hubungi Kami */
+#contact {
+    padding: 40px;
+    background-color: #f8f9fa;
+}
+
+#contact h2 {
+    font-size: 2.5rem; 
+    font-weight: bold; 
+    color: var(--dark-color); 
+    text-align: center; 
+    margin-bottom: 15px; 
+    line-height: 1.3; 
+}
+
+ #contact p.subtitle {
+    font-size: 1.2rem;
+    font-weight: 400;
+    color: #4d4d4d; 
+    text-align: center; 
+    margin-bottom: 20px;
+    line-height: 1.6; 
+    padding: 0 20px; 
+}
+
+/* Kontainer untuk grid */
+.contact-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+}
+
+/* Kolom kiri (informasi kontak) */
+.contact-detail {
+    flex: 1 1 40%;
+    background-color: var(--text-color);
+    padding: 20px;
+    border: 1px solid var(--text-color);
+    border-radius: 5px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.contact-detail h3 {
+    margin-bottom: 15px;
+    font-size: 1.5rem;
+    color: var(--bg-color);
+}
+
+.contact-detail p {
+    margin: 10px 0;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--bg-color);
+}
+
+.contact-detail p svg {
+    color: #007bff;
+}
+
+/* Kolom kanan (iframe lokasi) */
+.contact-map {
+    flex: 1 1 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.contact-map iframe {
+    width: 100%;
+    max-width: 600px;
+    height: 450px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+}
+
+/* Responsif */
+@media (max-width: 768px) {
+    .contact-container {
+        flex-direction: column;
+    }
+
+    .contact-detail, .contact-map {
+        flex: 1 1 100%;
+    }
+}
+
+ /* Styling untuk tombol Scroll ke Atas */
+ #scrollToTopBtn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 50px; /* Ukuran lingkaran lebih kecil */
+    height: 50px; /* Ukuran lingkaran lebih kecil */
+    background-color: #3fbbc0;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    font-size: 20px;
+    cursor: pointer;
+    display: none; /* Disembunyikan di awal */
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    z-index: 9998; /* Posisi di bawah WhatsApp */
+}
+
+/* Efek hover untuk tombol Scroll */
+#scrollToTopBtn:hover {
+    background-color: #3fbbc0;
+    transform: scale(1.1);
+}
+
+/* Styling untuk logo WhatsApp */
+.whatsapp-float {
+    position: fixed;
+    bottom: 80px; /* Tetap di atas tombol Scroll */
+    right: 20px;
+    width: 50px; /* Ukuran lingkaran sama dengan tombol Scroll */
+    height: 50px; /* Ukuran lingkaran sama dengan tombol Scroll */
+    z-index: 9999; /* Pastikan selalu di atas tombol Scroll */
+    cursor: pointer;
+}
+
+.whatsapp-float img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.whatsapp-float:hover img {
+    transform: scale(1.1);
+}
+
+/* Styling untuk elemen copyright */
+.copyright {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: rgb(116, 136, 148);
+    padding: 25px 25px;
+    color: white;
+    font-size: 14px;
+    position: relative;
+}
